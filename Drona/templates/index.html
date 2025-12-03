@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drona - Personal AI Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>🤖 Drona</h1>
+                <p>Your Personal AI</p>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-view="chat">
+                    💬 Chat
+                </button>
+                <button class="nav-btn" data-view="tasks">
+                    ✅ Tasks
+                </button>
+                <button class="nav-btn" data-view="reminders">
+                    🔔 Reminders
+                </button>
+                <button class="nav-btn" data-view="search">
+                    🔍 Search
+                </button>
+                <button class="nav-btn" data-view="motivation">
+                    ⭐ Motivation
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button id="voice-toggle" class="toggle-btn">
+                    🔊 Voice: ON
+                </button>
+                <button id="settings-btn" class="toggle-btn">
+                    ⚙️ Settings
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Chat View (Default) -->
+            <div class="view-container active" data-view="chat">
+                <div class="chat-header">
+                    <h2>💬 Chat with Drona</h2>
+                    <div class="status">
+                        <span class="status-dot online"></span>
+                        <span>Online</span>
+                    </div>
+                </div>
+                
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message assistant">
+                        <div class="message-content">
+                            <p>👋 Hello! I'm Drona, your personal AI assistant. I can help you with:</p>
+                            <ul>
+                                <li>💬 Chat & answer questions</li>
+                                <li>📝 Manage tasks</li>
+                                <li>🔔 Set reminders</li>
+                                <li>🔍 Search your knowledge base</li>
+                                <li>⭐ Get motivation & advice</li>
+                                <li>🎤 Voice input & output</li>
+                            </ul>
+                            <p>What can I help you with today?</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-area">
+                    <div class="input-actions">
+                        <button id="voice-input-btn" class="action-btn" title="Voice Input">
+                            🎤
+                        </button>
+                        <input type="text" id="chat-input" placeholder="Ask me anything..." autocomplete="off">
+                        <button id="send-btn" class="action-btn primary" title="Send">
+                            📤
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tasks View -->
+            <div class="view-container" data-view="tasks">
+                <div class="view-header">
+                    <h2>✅ Tasks</h2>
+                </div>
+                
+                <div class="task-input">
+                    <input type="text" id="task-title" placeholder="Add new task...">
+                    <textarea id="task-details" placeholder="Task details (optional)"></textarea>
+                    <button id="add-task-btn">+ Add Task</button>
+                </div>
+                
+                <div class="task-list" id="task-list">
+                    <p class="loading">Loading tasks...</p>
+                </div>
+            </div>
+
+            <!-- Reminders View -->
+            <div class="view-container" data-view="reminders">
+                <div class="view-header">
+                    <h2>🔔 Reminders</h2>
+                </div>
+                
+                <div class="reminder-input">
+                    <input type="text" id="reminder-title" placeholder="Reminder title...">
+                    <input type="datetime-local" id="reminder-time">
+                    <button id="add-reminder-btn">+ Add Reminder</button>
+                </div>
+                
+                <div class="reminder-list" id="reminder-list">
+                    <p class="loading">Loading reminders...</p>
+                </div>
+            </div>
+
+            <!-- Search View -->
+            <div class="view-container" data-view="search">
+                <div class="view-header">
+                    <h2>🔍 Search Knowledge Base</h2>
+                </div>
+                
+                <div class="search-area">
+                    <input type="text" id="search-input" placeholder="Search documents, notes, PDFs...">
+                    <div class="search-tabs">
+                        <button class="search-tab active" data-type="all">All</button>
+                        <button class="search-tab" data-type="keyword">Keyword</button>
+                        <button class="search-tab" data-type="semantic">Semantic</button>
+                    </div>
+                </div>
+                
+                <div class="search-results" id="search-results">
+                    <p class="hint">Start typing to search...</p>
+                </div>
+            </div>
+
+            <!-- Motivation View -->
+            <div class="view-container" data-view="motivation">
+                <div class="view-header">
+                    <h2>⭐ Daily Motivation</h2>
+                </div>
+                
+                <div class="motivation-container" id="motivation-container">
+                    <p class="loading">Loading motivation...</p>
+                </div>
+                
+                <button id="refresh-motivation-btn" class="btn-secondary">
+                    🔄 Get New Motivation
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settings-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⚙️ Settings</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label>Voice Speed:</label>
+                    <input type="range" id="voice-speed" min="50" max="300" value="150">
+                    <span id="voice-speed-display">150 wpm</span>
+                </div>
+                
+                <div class="setting-group">
+                    <label>Voice Volume:</label>
+                    <input type="range" id="voice-volume" min="0" max="100" value="90">
+                    <span id="voice-volume-display">90%</span>
+                </div>
+                
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="auto-voice-output" checked>
+                        Auto-speak responses
+                    </label>
+                </div>
+                
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="dark-mode" checked>
+                        Dark mode
+                    </label>
+                </div>
+                
+                <div class="setting-group">
+                    <button id="export-data-btn">📥 Export Chat History</button>
+                    <button id="clear-history-btn">🗑️ Clear Chat History</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="spinner" id="spinner"></div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

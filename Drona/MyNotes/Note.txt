@@ -1,0 +1,4 @@
+cd d:\Drona
+python chat.py
+
+python d:\Drona\chat.py

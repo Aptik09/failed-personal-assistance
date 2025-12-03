@@ -1,0 +1,57 @@
+{
+  "mode": "default",
+  "preferences": {},
+  "context": [
+    {
+      "role": "user",
+      "message": "hi",
+      "timestamp": "2025-11-26T20:50:54.409335"
+    },
+    {
+      "role": "user",
+      "message": "hi",
+      "timestamp": "2025-11-26T20:51:48.985946"
+    },
+    {
+      "role": "user",
+      "message": "hello",
+      "timestamp": "2025-11-26T20:52:59.936503"
+    },
+    {
+      "role": "user",
+      "message": "i have a blood group B+",
+      "timestamp": "2025-11-26T20:53:45.586581"
+    },
+    {
+      "role": "user",
+      "message": "hello what it the weathe of the patiala",
+      "timestamp": "2025-11-26T20:57:20.240669"
+    },
+    {
+      "role": "user",
+      "message": "write code in python",
+      "timestamp": "2025-11-26T20:59:01.556269"
+    },
+    {
+      "role": "user",
+      "message": "set reminder of 12:00 PM",
+      "timestamp": "2025-11-26T21:00:48.512781"
+    },
+    {
+      "role": "user",
+      "message": "hi",
+      "timestamp": "2025-11-26T21:03:24.419884"
+    },
+    {
+      "role": "user",
+      "message": "genearate ai image",
+      "timestamp": "2025-11-26T21:04:40.536290"
+    },
+    {
+      "role": "user",
+      "message": "sun shet",
+      "timestamp": "2025-11-26T21:05:49.754028"
+    }
+  ],
+  "timestamp": "2025-11-26T21:06:13.377930"
+}
